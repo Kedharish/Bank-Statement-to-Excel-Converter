@@ -57,19 +57,7 @@ if uploaded_file is not None:
         amountmatch = re.findall(r"\d[\d,]*\.\d{2}", line)
 
         # PROCESS ROWS WITH 2 VALUES
-        if (
-                len(amountmatch) == 2
-                and currentdate
-                and (
-                    "deposit" in line.lower()
-                    or "debit" in line.lower()
-                    or "payment" in line.lower()
-                    or "purchase" in line.lower()
-                    or "withdrawal" in line.lower()
-                    or "transfer" in line.lower()
-                    or "ach" in line.lower()
-                )
-            ):
+        if len(amountmatch) == 2 and currentdate:
 
             # CREDIT TRANSACTION
             if "deposit" in line.lower():
